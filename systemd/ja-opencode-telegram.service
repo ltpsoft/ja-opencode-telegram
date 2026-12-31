@@ -1,0 +1,21 @@
+[Unit]
+Description=JA OpenCode Telegram Bot (grinev wrapper)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/1-Projects/ja-opencode-telegram
+EnvironmentFile=%h/.config/opencode-telegram-bot/.env
+Environment=PATH=%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_PATH=%h/.npm-global/lib/node_modules/@grinev/opencode-telegram-bot/node_modules
+Environment=TELEGRAM_FORCE_IPV4=true
+Environment=OPENCODE_AUTO_RESTART_ENABLED=false
+ExecStart=/usr/bin/node --dns-result-order=ipv4first %h/1-Projects/ja-opencode-telegram/grinev-runner.cjs
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

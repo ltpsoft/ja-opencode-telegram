@@ -1,0 +1,22 @@
+{
+  "name": "ja-opencode-telegram",
+  "version": "3.0.0",
+  "description": "Just Another Telegram remote for OpenCode — chat with your AI coding agent from Telegram",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start-grinev": "node --dns-result-order=ipv4first grinev-runner.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "telegraf": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0"
+  }
+}

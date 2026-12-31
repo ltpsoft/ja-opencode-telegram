@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+src/*.js
+!src/*.example.*
+state.json
+bot.lock
+*.log
+settings.json
+# local backups may contain live tokens/config — never commit (18 Nov)
+.env*
+*.bak
+*.bak-*
+settings.json.bak*
+settings.json.dryrun-pretest
+settings.json.selftest-pretest
